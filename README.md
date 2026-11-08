@@ -9,6 +9,8 @@
 [![Domain: Commercial Civil VLEO Swarm](https://shields.io)](https://wikipedia.org)
 <img width="1920" height="1280" alt="Image" src="https://github.com/user-attachments/assets/89af6775-a06a-470b-82c4-47aa5415ddb9" />
 
+Disclaimer: All financial figures provided herein are purely hypothetical, estimated for illustrative purposes only, and do not constitute a binding rule or official guarantee.
+
 ## Overview
 This repository serves as the central integration nexus, master orchestrator kernel, and autonomous Software-In-The-Loop (SIL) safety framework for the **GEONMI-MEMS Very Low Earth Orbit (VLEO) satellite swarm architecture**. 
 
