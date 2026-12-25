@@ -43,34 +43,27 @@ To ensure absolute engineering transparency and deterministic flight-software re
 ---
 
 
-## Key Architectural & Financial Pillars
+## Core System Architecture
 
-### ⚡ Zero-Heap Deterministic Embedded Kernel
-Operating natively within a freestanding `ISO C++17` environment, the core runtime enforces a strict **0% runtime heap overhead** allocation profile. By executing entirely on deterministic static memory, the kernel completely eliminates memory fragmentation risks, dynamic allocation latency, and garbage collection jitter. This guarantees microsecond-level predictability required for critical real-time flight processors (ARM Cortex-M / RISC-V) during high-velocity orbital maneuvers.
+The kernel is designed from the ground up to meet strict deterministic and real-time constraints required for spaceflight hardware (such as ARM Cortex-M7 architectures):
 
-### 🌐 Space-Edge Optical Mesh & OPEX Reduction
-The framework leverages cutting-edge Free-Space Optical Communications (FSOC) abstractions, replacing legacy, power-hungry Radio Frequency (RF) payloads with high-bandwidth inter-satellite laser links. By shifting intensive payload processing, multi-variable atmospheric data filtering, and real-time anomaly detection directly onto the spacecraft edge, the swarm processes data locally. Satellites downlink compressed operational metrics rather than massive raw data logs, **slashing ground station ingestion bandwidth, pipeline maintenance, and cloud hosting operations expenditure (OPEX) by up to 85%**.
-
-<img width="1408" height="768" alt="Image" src="https://github.com/user-attachments/assets/7afffa45-ef9b-4e20-9131-34ac85634720" />
-🔭 Multi-Physics GNC & Orbital Longevity
-To survive the aggressive, atmospheric drag-heavy environments of Very Low Earth Orbit (200km - 400km), the system integrates a high-order **4th-order Runge-Kutta (RK4) numerical integrator** coupled with high-fidelity **J2 perturbation modeling**. The kernel dynamically tracks chemical-structural degradation (such as atomic oxygen flux and thermal gradients) impacting specialized coatings. This orbital predictive physics intelligence actively maximizes fuel efficiency via autonomous Micro-Cathode Thruster (MCT) pulsing, directly mitigating premature orbital decay to extend asset mission lifespan and optimize capital expenditure (CAPEX) horizons.
-
-### 🛡️ Autonomous Swarm Resilience & Fault Isolation
-Featuring a robust Finite State Machine (FSM) validation system and automated temporal persistence filtering, the built-in safety watchdog continuously monitors node health. In the event of transient radiation-induced single-event upsets (SEUs) or environmental anomalies, nodes instantly self-stabilize, isolate faults at the hardware abstraction layer, and securely broadcast autonomous orbital recovery matrices across the optical swarm mesh without ground intervention.
+* **Deterministic Zero-Heap Execution:** Completely eliminates dynamic memory allocation (`new`, `malloc`, STL containers with heap allocators). All states, buffers, and telemetry structures are statically allocated at compile time, guaranteeing zero memory fragmentation and predictable worst-case execution time (WCET).
+* **VLEO Orbital Dynamics & Drag Compensation (`RK4 + J2`):** Implements a 4th-order Runge-Kutta numerical integrator coupled with Earth's oblateness ($J_2$) perturbations and atmospheric drag modeling. This enables autonomous onboard orbit propagation and station-keeping calculations essential for countering rapid orbital decay in Very Low Earth Orbit.
+* **Free-Space Optical Communication (FSOC) Pointing:** Provides high-precision attitude and relative-positioning math required for inter-satellite laser link acquisition and tracking, reducing reliance on continuous ground-station passes.
+* **Autonomous Fault Detection, Isolation, and Recovery (FDIR):** Built-in state validation and watchdog mechanisms detect numerical anomalies or sensor drift in real time, isolating faults to maintain constellation stability without ground intervention.
 
 ---
 
-## Commercial Licensing & Acquisition Inquiries
-The GEONMI-MEMS architectural design, embedded blueprints, and proprietary mathematical formulations are fully positioned for strategic corporate acquisition, technology transfer, or joint-venture licensing. 
+## Disclaimer, Intellectual Property & Licensing
 
-Qualified venture capital funds, corporate aerospace defense entities, and commercial space tech consortiums interested in reviewing technical portfolios under an NDA are invited to contact the sole inventor and legal rights holder directly:
-* **Primary Commercial Review:** kadritalal38@gmail.com
-* **Secondary Commercial Review:** talal.works38@gmail.com
+* **Scope & Independence:** This project is an independent, self-funded engineering effort developed solely for **civilian, scientific, and commercial** aerospace applications. It is completely outside any military or defense scope and is not affiliated with any external company, institution, or government entity.
+* **Repository Scope:** This public repository provides a verification and Software-in-the-Loop (SIL) evaluation benchmark. The full production flight-software core, hardware abstraction layers, and proprietary algorithms reside in a separate, private repository.
+* **Commercial & Technical Inquiries:** Access to the private core repository, technical documentation, and commercial licensing or acquisition discussions are available strictly under a **Non-Disclosure Agreement (NDA)**.
+
+For technical inquiries and licensing discussions, contact: 
+Kadritalal38@gmail.com
 
 ---
 
-## Legal & Intellectual Property Notice
-**Author & Sole Inventor:** Mohamed Talal Kadri  
-**Copyright (c) 2026 Mohamed Talal Kadri. All Rights Reserved.**
-
-**OFFICIAL NOTICE:** This software, architectural framework, structural telemetry modules, and associated deterministic logic are the exclusive intellectual property of Mohamed Talal Kadri. Unauthorized copying, modification, distribution, reverse engineering, hardware synthesis, or commercial exploitation of this repository, in whole or in part, without explicit prior written authorization is strictly prohibited. Any violations or intellectual property theft will immediately subject the offending parties to aggressive international litigation, legal liability, and international prosecution.
+**Copyright © 2026 Mohamed Talal Kadri. All Rights Reserved.**  
+*Sole Inventor, Architect, and Intellectual Property Owner.*
