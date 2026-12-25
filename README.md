@@ -1,6 +1,6 @@
 # GEONMI-MEMS-VLEO-Zero-Heap
 
-"In the silence of the vacuum, absolute determinism is the ultimate guardian of orbital survival; code that consumes no heap creates a fortress that no anomaly can breach."
+" absolute determinism is the ultimate guardian of orbital survival; code that consumes no heap creates a fortress that no anomaly can breach."
 
 [![Language: C++17](https://shields.io)](https://isocpp.org)
 [![Compliance: Freestanding](https://shields.io)](https://cppreference.com)
