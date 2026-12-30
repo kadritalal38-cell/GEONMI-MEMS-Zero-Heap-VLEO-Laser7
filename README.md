@@ -2,8 +2,6 @@
 
 <img width="1344" height="756" alt="image_f7119b0f" src="https://github.com/user-attachments/assets/aaa297bd-f8bd-48a3-a23a-1483cedd6a5c" />
 
-[![DOI](https://zenodo.org)](https://doi.org)
-
 
 [![Language: C++17](https://shields.io)](https://isocpp.org)
 [![Compliance: Freestanding](https://shields.io)](https://cppreference.com)
